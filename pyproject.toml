@@ -1,0 +1,42 @@
+[project]
+name = "datasette-agent-sandbox-sprites"
+version = "0.1a0"
+description = "Fly Sprites 2 backend for Datasette Agent Sandbox"
+readme = "README.md"
+authors = [{name = "Simon Willison"}]
+license = "Apache-2.0"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Datasette",
+    "Programming Language :: Python :: 3",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "datasette-agent-sandbox>=0.1a0",
+    "datasette-secrets>=0.3a1",
+    "httpx2>=2.0",
+    "websockets>=15",
+]
+
+[project.urls]
+Homepage = "https://github.com/datasette/datasette-agent-sandbox-sprites"
+Changelog = "https://github.com/datasette/datasette-agent-sandbox-sprites/releases"
+Issues = "https://github.com/datasette/datasette-agent-sandbox-sprites/issues"
+CI = "https://github.com/datasette/datasette-agent-sandbox-sprites/actions"
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "httpx2-pytest>=2"]
+
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project.entry-points.datasette]
+agent_sandbox_sprites = "datasette_agent_sandbox_sprites"
+
+[tool.setuptools.packages.find]
+include = ["datasette_agent_sandbox_sprites*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
